@@ -1,0 +1,13 @@
+{
+  "name": "youtube-feed-curator-extension",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Chrome/Brave extension that lets AI chat LLMs curate your YouTube feed.",
+  "scripts": {
+    "test": "node tests/run.js",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

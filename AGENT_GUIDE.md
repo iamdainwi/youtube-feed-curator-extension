@@ -15,7 +15,7 @@ All methods return Promises resolving to JSON.
 | `getProfile()` | `{profile, keywordFallback, hideShortsLocally, agentControl, actions, limits, instructions}` |
 | `setProfile({profile, priorityTopics?, avoidTopics?})` | Saves a new interest profile (≥20 chars). The old one is backed up in settings. Refused when agent control is off |
 | `searchVideos({queries, period='week', limit=8})` | Read-only discovery: YouTube search for 1-5 queries (`period`: hour, today, week, month, year, any). Returns `groups[{query, videos[{id,title,channel,duration,views,age,snippet,url}]}]`; Shorts and duplicates removed. Does not need Home |
-| `getFeed({limit=20, scroll=true, viewportOnly=false, includeShorts=false})` | Loads Home cards (scrolls to load more, then restores scroll). Returns `{count, cards[], notes[], limits}` |
+| `getFeed({limit=20, scroll=true, viewportOnly=false, includeShorts=false})` | Loads Home cards (scrolls to load more, then restores scroll). Returns `{surface, count, cards[], notes[], limits}`; works on Home, a video page (sidebar only) and search results |
 | `applyActions([{id, action}], {dryRun=false})` | Sends feedback. `action`: `not_interested` (default) or `dont_recommend_channel` |
 | `getStatus()` | Page, busy flags, agent-control switch, remaining hourly quota |
 | `getLog({limit=20})` | Recent actions, newest first |
@@ -41,7 +41,7 @@ Don't act on cards with `titleAvailable: false`, or on `isPlaylist` cards (Mix m
 ```
 `status: "applied"` with `verified: false` means the menu item was clicked but YouTube's Undo notice wasn't seen — don't retry blindly.
 
-Top-level errors (`ok: false`): `not_on_home`, `busy`, `agent_control_disabled`, `invalid_request`.
+Top-level errors (`ok: false`): `unsupported_page`, `busy`, `agent_control_disabled`, `invalid_request`.
 
 ## WebMCP tools
 Registered through `navigator.modelContext` when available: `yfc_get_profile`, `yfc_set_profile`, `yfc_search_videos`, `yfc_get_feed`, `yfc_apply_actions`, `yfc_get_status`, `yfc_get_log` (same arguments as above; results are JSON text).
@@ -54,7 +54,7 @@ Registered through `navigator.modelContext` when available: `yfc_get_profile`, `
 5. Read per-card result messages in the panel.
 
 ## Limits & behaviour
-- Home feed only (`https://www.youtube.com/`); the tab must stay open and visible.
+- Home, video-page sidebar and search results (`surface`: `home`, `watch`, `search`); the YouTube tab must stay open and visible.
 - Defaults: 10 actions per call, 40 per rolling hour, 600 ms between actions (user-configurable; the user can also disable `applyActions`).
 - Menu matching is English-only.
 - Shorts are hidden locally and never receive account feedback.

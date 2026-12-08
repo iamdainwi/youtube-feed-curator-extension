@@ -61,14 +61,15 @@
       method: "getFeed",
       readOnly: true,
       description:
-        "Load the YouTube Home recommendations (scrolls to load more) and return structured cards: id, title, channel, duration, views, age, badges, isShort, isPlaylist and a weak keywordHint. Judge each card against the profile yourself. Must be on https://www.youtube.com/.",
+        "Load the YouTube Home recommendations (scrolls to load more) and return structured cards: id, title, channel, duration, views, age, badges, isShort, isPlaylist and a weak keywordHint. Judge each card against the profile yourself. Works on YouTube Home, on a video page (sidebar recommendations) and on search results; the result says which surface was read.",
       inputSchema: {
         type: "object",
         properties: {
           limit: { type: "integer", minimum: 1, maximum: 100, description: "How many cards to load (default 20)." },
           scroll: { type: "boolean", description: "Scroll to load more than what is on screen (default true)." },
           viewportOnly: { type: "boolean", description: "Only cards currently visible on screen." },
-          includeShorts: { type: "boolean", description: "Include Shorts (default false)." }
+          includeShorts: { type: "boolean", description: "Include Shorts (default false)." },
+          surface: { type: "string", enum: ["home", "watch", "search"], description: "Chat relay only: which kind of open YouTube tab to read (default home)." }
         },
         additionalProperties: false
       }

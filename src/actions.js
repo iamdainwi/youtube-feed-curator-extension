@@ -197,30 +197,30 @@
       return { ok: false, error: "agent_control_disabled", message: "Agent control is switched off in the extension settings, so applyActions is refused. getFeed and getProfile still work." };
     }
     if (YFC.state.busy) return { ok: false, error: "busy", message: "Another batch is still running; wait and retry." };
-    if (location.pathname !== "/") return { ok: false, error: "not_on_home", message: "Open https://www.youtube.com/ (Home) before applying actions." };
+    if (!S.surfaceOf()) return { ok: false, error: "unsupported_page", message: "Open YouTube Home, a video page or a search results page before applying actions." };
     if (!Array.isArray(rawActions) || !rawActions.length) {
       return { ok: false, error: "invalid_request", message: "actions must be a non-empty array of { id, action } objects." };
     }
 
-    const results = [];
+    const results = new Array(rawActions.length); // same order as the request
     const items = [];
     const seen = new Set();
-    for (const raw of rawActions) {
+    rawActions.forEach((raw, index) => {
       const id = typeof raw?.id === "string" ? raw.id.trim() : "";
       const action = raw?.action ?? "not_interested";
-      if (!id) { results.push({ id: "", action, status: "failed", reason: "invalid_item", message: "Item is missing a string id." }); continue; }
-      if (!ACTIONS[action]) { results.push({ id, action, status: "failed", reason: "invalid_action", message: `Unknown action “${action}”. Use not_interested or dont_recommend_channel.` }); continue; }
-      if (seen.has(id)) { results.push({ id, action, status: "skipped", reason: "duplicate", message: "Duplicate id in the same request." }); continue; }
+      if (!id) { results[index] = { id: "", action, status: "failed", reason: "invalid_item", message: "Item is missing a string id." }; return; }
+      if (!ACTIONS[action]) { results[index] = { id, action, status: "failed", reason: "invalid_action", message: `Unknown action “${action}”. Use not_interested or dont_recommend_channel.` }; return; }
+      if (seen.has(id)) { results[index] = { id, action, status: "skipped", reason: "duplicate", message: "Duplicate id in the same request." }; return; }
       seen.add(id);
-      items.push({ id, action });
-    }
+      items.push({ id, action, index });
+    });
 
     YFC.state.busy = true;
     YFC.emit("busy");
     let processed = 0;
     try {
       for (let i = 0; i < items.length; i += 1) {
-        const { id, action } = items[i];
+        const { id, action, index } = items[i];
         let res;
         if (processed >= s.maxPerCall) {
           res = outcome("skipped", "per_call_cap", `Per-call cap of ${s.maxPerCall} reached; send this item in a later call.`);
@@ -233,7 +233,7 @@
         }
         res.id = id;
         res.action = action;
-        results.push(res);
+        results[index] = res;
         noteResult(id, res);
         if (res.status !== "skipped") {
           YFC.appendLog({

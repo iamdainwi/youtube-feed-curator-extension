@@ -59,6 +59,35 @@
         <label class="check"><input type="checkbox" id="discoveryEnabled"> Discovery: the model searches YouTube for your interests and lists new videos with links (read-only; nothing is played, liked or subscribed)</label>
       </section>
 
+      <section>
+        <h2>Daily run</h2>
+        <p class="hint">At the chosen time the extension opens YouTube Home and a new chat in their own windows and starts a relay session, with no click from you. The browser must be running (a run missed while it was closed happens at startup if it was due within 6 hours). Save settings before testing.</p>
+        <label class="check"><input type="checkbox" id="scheduleEnabled"> Run automatically every day</label>
+        <div class="two">
+          <label>Time (your local time)<input type="time" id="scheduleTime"></label>
+          <label>Chat service
+            <select id="scheduleChat">
+              <option value="chatgpt">ChatGPT (chatgpt.com)</option>
+              <option value="claude">Claude (claude.ai)</option>
+              <option value="gemini">Gemini (gemini.google.com)</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="scheduleDerive"> Ask the chat to derive my interests from its memory of me (otherwise it uses the saved profile above)</label>
+        <p class="hint">You must be signed in to that chat service in this browser. <button type="button" id="runNow">Run it now</button> <span id="runNowStatus" role="status"></span></p>
+      </section>
+
+      <section>
+        <h2>More chat sites (experimental)</h2>
+        <p class="hint">The relay works out of the box on Claude, ChatGPT and Gemini. For another chat site the browser asks you for permission and the extension then adds the relay there. The built-in selectors for the sites below are unverified guesses; any other site uses a generic fallback that may not work.</p>
+        <div id="sites"></div>
+        <div class="bar">
+          <input type="url" id="customSite" placeholder="https://chat.example.com" aria-label="Custom chat site address">
+          <button type="button" id="addSite">Add site</button>
+          <span id="siteStatus" role="status"></span>
+        </div>
+      </section>
+
       <div class="bar">
         <button type="submit" class="primary">Save settings</button>
         <button type="button" id="reset">Restore defaults</button>

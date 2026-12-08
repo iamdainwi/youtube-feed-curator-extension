@@ -168,7 +168,7 @@
       "TOOLS",
       '- getProfile {} : my interest profile (free text), keyword hints and action limits.',
       '- setProfile {"profile":"<text, at least a few sentences>","priorityTopics":["optional"],"avoidTopics":["optional"]} : saves my interest profile in the extension (the previous one is kept as a backup).',
-      '- getFeed {"limit":30,"refresh":false} : load Home recommendations. Cards have id, title, channel, duration, views, age, optional badges/short/playlist and a weak "hint". Set "refresh":true to reload Home first so brand-new recommendations appear.',
+      '- getFeed {"limit":30,"refresh":false} : load Home recommendations. Cards have id, title, channel, duration, views, age, optional badges/short/playlist and a weak "hint". Set "refresh":true to reload Home first so brand-new recommendations appear. Add "surface":"watch" or "search" to read the sidebar of an open video page or an open search-results page instead of Home.',
       '- applyActions {"actions":[{"id":"<card id>","action":"not_interested"}],"dryRun":false} : sends YouTube feedback and CHANGES my account. action is "not_interested" (this video) or "dont_recommend_channel" (whole channel).'
     ];
     if (discovery) {

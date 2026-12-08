@@ -36,7 +36,19 @@
     watchEnabled: true,    // re-check the feed on a timer during a session
     watchIntervalMin: 10,  // minutes between re-checks
     watchMaxCycles: 12,    // re-checks per session, then the session ends
-    discoveryEnabled: true // also let the model search YouTube and list new videos you may like
+    discoveryEnabled: true, // also let the model search YouTube and list new videos you may like
+    // Daily scheduled run (needs the browser to be running).
+    scheduleEnabled: false,
+    scheduleTime: "09:00",   // local time, HH:MM
+    scheduleChat: "chatgpt", // key of CHAT_URLS
+    scheduleDerive: false    // derive interests from the chat instead of using the saved profile
+  };
+
+  // New-chat pages used by the scheduled run.
+  const CHAT_URLS = {
+    claude: "https://claude.ai/new",
+    chatgpt: "https://chatgpt.com/",
+    gemini: "https://gemini.google.com/app"
   };
 
   const list = (value, fallback) => {
@@ -74,9 +86,13 @@
       watchEnabled: bool(s.watchEnabled, DEFAULTS.watchEnabled),
       watchIntervalMin: num(s.watchIntervalMin, DEFAULTS.watchIntervalMin, 2, 180),
       watchMaxCycles: num(s.watchMaxCycles, DEFAULTS.watchMaxCycles, 1, 48),
-      discoveryEnabled: bool(s.discoveryEnabled, DEFAULTS.discoveryEnabled)
+      discoveryEnabled: bool(s.discoveryEnabled, DEFAULTS.discoveryEnabled),
+      scheduleEnabled: bool(s.scheduleEnabled, DEFAULTS.scheduleEnabled),
+      scheduleTime: typeof s.scheduleTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s.scheduleTime) ? s.scheduleTime : DEFAULTS.scheduleTime,
+      scheduleChat: Object.prototype.hasOwnProperty.call(CHAT_URLS, s.scheduleChat) ? s.scheduleChat : DEFAULTS.scheduleChat,
+      scheduleDerive: bool(s.scheduleDerive, DEFAULTS.scheduleDerive)
     };
   }
 
-  globalThis.YFC_SHARED = Object.freeze({ DEFAULTS: Object.freeze(DEFAULTS), sanitize });
+  globalThis.YFC_SHARED = Object.freeze({ DEFAULTS: Object.freeze(DEFAULTS), sanitize, CHAT_URLS: Object.freeze(CHAT_URLS) });
 })();

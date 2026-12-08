@@ -27,10 +27,10 @@
     remainingThisHour: YFC.remainingThisHour(),
     actionDelayMs: YFC.settings.actionDelayMs
   });
-  const notHome = () => ({
+  const unsupportedPage = () => ({
     ok: false,
-    error: "not_on_home",
-    message: "Open https://www.youtube.com/ (the Home feed) first; this tool only reads and curates Home recommendations.",
+    error: "unsupported_page",
+    message: "Open https://www.youtube.com/ (Home), a video page (sidebar recommendations) or a search results page first.",
     url: location.href
   });
 
@@ -116,7 +116,8 @@
   }
 
   async function getFeed(params = {}) {
-    if (location.pathname !== "/") return notHome();
+    const surface = S.surfaceOf();
+    if (!surface) return unsupportedPage();
     if (YFC.state.scanning) return { ok: false, error: "busy", message: "A scan is already running; retry shortly." };
     const limit = clamp(params.limit, 20, 1, 100);
     const viewportOnly = params.viewportOnly === true;
@@ -140,6 +141,7 @@
       return {
         ok: true,
         url: location.href,
+        surface,
         count: filtered.length,
         requested: limit,
         scrolled,
@@ -164,6 +166,7 @@
       version: YFC.VERSION,
       url: location.href,
       onHome: location.pathname === "/",
+      surface: S.surfaceOf(),
       busy: YFC.state.busy,
       scanning: YFC.state.scanning,
       agentControl: YFC.settings.agentControl,

@@ -333,6 +333,23 @@
     }
   }
 
+  // --- scheduled start: a link ending in #yfc-start=<one-time token> -------------------------------
+  // Opened by the extension's daily schedule. The token must be accepted by the background
+  // worker (single use, 5 minutes), so a web page cannot start a session by linking here.
+  async function claimScheduledStart() {
+    const match = /^#yfc-start=([0-9a-f]{12,64})$/.exec(location.hash);
+    if (!match || !st.settings.relayEnabled) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+    let claim;
+    try { claim = await chrome.runtime.sendMessage({ type: "yfc-claim-start", nonce: match[1] }); } catch (_) { return; }
+    if (!claim?.ok) { setMessage("A scheduled start was refused (the link was invalid or expired)."); return; }
+    setMessage("Scheduled run: waiting for the chat to load…");
+    const started = Date.now();
+    while (!adapter.findInput() && Date.now() - started < 45000) await new Promise((r) => setTimeout(r, 500));
+    await new Promise((r) => setTimeout(r, globalThis.YFCR_SETTLE_MS ?? 1500));
+    await startSession({ derive: !!claim.derive, auto: true });
+  }
+
   // --- init -------------------------------------------------------------------------------
   async function init() {
     try {
@@ -362,6 +379,7 @@
         render();
       }
     });
+    claimScheduledStart();
     if (st.session) {
       schedule();
       const watch = st.session.watch;

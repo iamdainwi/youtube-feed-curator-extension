@@ -18,6 +18,26 @@
 
   const inRoot = (node) => !!node.closest(`#${YFC.ROOT_ID}`);
 
+  // Which kind of YouTube page this is: the Home feed, a watch page (sidebar
+  // recommendations) or search results. Anything else is unsupported.
+  function surfaceOf(pathname = location.pathname) {
+    if (pathname === "/") return "home";
+    if (pathname === "/watch") return "watch";
+    if (pathname === "/results") return "search";
+    return null;
+  }
+  // Only cards inside the relevant column count: never the playing video, comments or playlist panel.
+  function scopeFor(surface) {
+    if (surface === "watch") {
+      return document.querySelector("ytd-watch-next-secondary-results-renderer") || document.querySelector("#secondary") || document;
+    }
+    if (surface === "search") return document.querySelector("ytd-search") || document.querySelector("#primary") || document;
+    return document;
+  }
+  const currentVideoId = () => (surfaceOf() === "watch" ? new URLSearchParams(location.search).get("v") : null);
+  const inScope = (anchor, scope, ownId, identity) =>
+    (scope === document || scope.contains(anchor)) && !(ownId && identity.id === ownId);
+
   function getVideoIdentity(href) {
     try {
       const url = new URL(href, location.origin);
@@ -194,10 +214,12 @@
     const seen = new Set();
     const cards = [];
     let matchingLinks = 0;
+    const scope = scopeFor(surfaceOf());
+    const ownId = currentVideoId();
     for (const anchor of document.querySelectorAll(VIDEO_LINK_SELECTOR)) {
       if (inRoot(anchor)) continue;
       const identity = getVideoIdentity(anchor.href || anchor.getAttribute("href") || "");
-      if (!identity) continue;
+      if (!identity || !inScope(anchor, scope, ownId, identity)) continue;
       matchingLinks += 1;
       const card = findVideoCard(anchor);
       if (!card || inRoot(card) || !visible(card)) continue;
@@ -211,10 +233,12 @@
 
   // Locate the live DOM card for a video id (used right before acting on it).
   function findCardById(id) {
+    const scope = scopeFor(surfaceOf());
+    const ownId = currentVideoId();
     for (const anchor of document.querySelectorAll(VIDEO_LINK_SELECTOR)) {
       if (inRoot(anchor)) continue;
       const identity = getVideoIdentity(anchor.href || anchor.getAttribute("href") || "");
-      if (!identity || identity.id !== id) continue;
+      if (!identity || identity.id !== id || !inScope(anchor, scope, ownId, identity)) continue;
       const card = findVideoCard(anchor);
       if (card && !inRoot(card) && visible(card)) return { card, anchor, identity };
     }
@@ -254,7 +278,7 @@
 
   YFC.scraper = {
     NO_CHANNEL, NO_TITLE, VIDEO_LINK_SELECTOR,
-    getVideoIdentity, findVideoCard, getTitle, getChannelName, getCardMeta,
+    surfaceOf, getVideoIdentity, findVideoCard, getTitle, getChannelName, getCardMeta,
     matchesTopic, classify, isShortCard, collectCards, findCardById, loadCards
   };
 })();

@@ -32,3 +32,8 @@ code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12p
   code { background: #26304a; }
   button.primary { background: #3b63a3; border-color: #3b63a3; }
 }
+.site-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid #eef1f6; font-size: 13px; }
+.bar input[type=url], input[type=time], select { padding: 8px 10px; border: 1px solid #cfd7e3; border-radius: 8px; font: inherit; background: #fff; color: inherit; width: 100%; box-sizing: border-box; }
+.bar input[type=url] { flex: 1; }
+label > select, label > input[type=time] { margin-top: 4px; font-weight: 400; }
+@media (prefers-color-scheme: dark) { .site-row { border-color: #2a3446; } input[type=time], select, .bar input[type=url] { background: #11161f; border-color: #33405a; } }

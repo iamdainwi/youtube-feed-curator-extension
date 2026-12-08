@@ -32,6 +32,52 @@
       stop: ['button[aria-label*="Stop" i]', "button.send-button.stop", ".stop-icon"]
     }
   ];
+  // Optional sites: NOT in the manifest. The user enables them in Settings, which asks for the
+  // site permission and registers the relay there. Selectors are unverified guesses.
+  const EXPERIMENTAL = [
+    {
+      name: "perplexity", experimental: true,
+      hosts: /(^|\.)perplexity\.ai$/,
+      assistant: ['[id^="markdown-content"]', "div.prose", 'div[class*="prose"]'],
+      input: ["#ask-input", 'div[contenteditable="true"][role="textbox"]', "textarea"],
+      send: ['button[aria-label="Submit"]', 'button[data-testid="submit-button"]'],
+      stop: ['button[aria-label*="Stop" i]']
+    },
+    {
+      name: "deepseek", experimental: true,
+      hosts: /(^|\.)chat\.deepseek\.com$/,
+      assistant: [".ds-markdown", "div.ds-markdown"],
+      input: ["textarea#chat-input", "textarea"],
+      send: ['div[role="button"][aria-disabled="false"]', 'button[aria-label*="Send" i]'],
+      stop: ['button[aria-label*="Stop" i]']
+    },
+    {
+      name: "copilot", experimental: true,
+      hosts: /(^|\.)copilot\.microsoft\.com$/,
+      assistant: ['[data-content="ai-message"]', '[data-testid="ai-message"]', '[data-testid="copilot-message-reply-div"]'],
+      input: ["textarea#userInput", "textarea"],
+      send: ['button[aria-label="Submit message"]', 'button[data-testid="submit-button"]'],
+      stop: ['button[aria-label*="Stop" i]']
+    },
+    {
+      name: "grok", experimental: true,
+      hosts: /(^|\.)grok\.com$/,
+      assistant: [".message-bubble", 'div[class*="message-bubble"]'],
+      input: ['textarea[aria-label*="Ask" i]', "textarea"],
+      send: ['button[aria-label="Submit"]', 'button[type="submit"]'],
+      stop: ['button[aria-label*="Stop" i]']
+    },
+    {
+      name: "mistral", experimental: true,
+      hosts: /(^|\.)chat\.mistral\.ai$/,
+      assistant: ['[data-message-part-type="answer"]', '[data-testid="assistant-message"]'],
+      input: ['div.ProseMirror[contenteditable="true"]', "textarea"],
+      send: ['button[aria-label="Send question"]', 'button[type="submit"]'],
+      stop: ['button[aria-label*="Stop" i]']
+    }
+  ];
+  const ALL_SITES = [...SITES, ...EXPERIMENTAL];
+
   const GENERIC = {
     name: "generic",
     assistant: [],
@@ -169,7 +215,8 @@
   }
 
   globalThis.YFCR = Object.freeze({
-    detect: (hostname) => createAdapter(SITES.find((site) => site.hosts.test(hostname)) || GENERIC),
-    knownSites: SITES.map((s) => s.name)
+    detect: (hostname) => createAdapter(ALL_SITES.find((site) => site.hosts.test(hostname)) || GENERIC),
+    knownSites: SITES.map((s) => s.name),
+    experimentalSites: EXPERIMENTAL.map((s) => s.name)
   });
 })();

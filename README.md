@@ -1,4 +1,4 @@
-# YouTube Feed Curator — v1.3.0
+# YouTube Feed Curator — v1.4.0
 
 A Chrome/Brave extension that lets an **AI agent** (Claude, Gemini, ChatGPT or any browser-driving agent) curate your YouTube Home feed to your interests. The extension contains **no built-in LLM**: your agent reads your interest profile, judges each recommendation itself, and sends YouTube's own "Not interested" / "Don't recommend channel" feedback through the extension.
 
@@ -47,6 +47,15 @@ YFC_START
 - **Discovery:** the model can call `searchVideos` (read-only YouTube search with an upload-period filter) and list up to a few new videos matching your interests, with links, in its summary. Nothing is played, liked or subscribed to; you open what you like.
 - Both can be switched off, and their intervals and caps changed, under *Keep watching & discovery* in Settings. Every re-check is another message in the chat, so very long sessions can hit a chat service's own message or context limits. The YouTube tab is reloaded on each re-check, so keep it in its own visible window.
 
+### Daily run
+Settings → *Daily run*: at the chosen time the extension opens YouTube Home and a new Claude/ChatGPT/Gemini chat in their own (unfocused) windows and starts a session with no clicks. The browser must be running (a run missed while it was closed happens at startup if it was due within 6 hours), and you must be signed in to the chat service. The start link carries a one-time token that only the extension can create, so a web page cannot start a session by linking to the chat. *Run it now* tests it.
+
+### More chat sites
+Settings → *More chat sites (experimental)*: Perplexity, DeepSeek, Copilot, Grok and Mistral are one click away (the browser asks permission for that site only), or add any https address. The built-in selectors for those sites are unverified guesses, and unknown sites use a generic fallback that may not work.
+
+### Other YouTube pages
+`getFeed` also works on a video page (sidebar recommendations only, never the playing video) and on search results, and reports which `surface` it read. In a chat session add `"surface":"watch"` or `"search"` to read an open video or search tab instead of Home.
+
 ### Copy / paste
 Panel → scan → **Use with any chat LLM**: *Copy prompt*, paste into any chat, paste the model's JSON answer back, *Review* marks the videos, then apply (two presses).
 
@@ -63,6 +72,9 @@ See **[AGENT_GUIDE.md](AGENT_GUIDE.md)** for the full reference and a ready-to-p
 
 ## Manual use
 The small **YFC** tab on YouTube (docked to the screen edge; hover to reveal, drag to move, position is remembered; the chat relay has its own) opens a panel: scan (viewport, or scroll to load ~20/~50), tick videos, press **Apply approved batch** twice. The local "Hide Shorts" toggle never sends feedback to YouTube.
+
+## Development
+`npm install`, then `npm test` (172 checks on mock pages, no real browser needed) and `npm run package` (verifies every referenced file and builds `dist/youtube-feed-curator-<version>.zip`). Store paperwork: [PRIVACY.md](PRIVACY.md), [store/listing.md](store/listing.md), [store/permissions.md](store/permissions.md).
 
 ## Layout
 `src/page-api.js` (MAIN world: `window` API + WebMCP) → `src/bridge.js` (postMessage + tab-message relay) → `src/api.js` → `src/scraper.js` / `src/actions.js`. `src/protocol.js` is the shared text protocol; `src/relay/*` runs on chat sites and talks to `src/background.js`, which forwards calls to the YouTube tab. `src/panel.js` and `src/content.js` are the YouTube UI; `options.*` is the settings page.
