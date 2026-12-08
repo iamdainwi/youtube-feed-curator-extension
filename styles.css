@@ -1,0 +1,53 @@
+#yfc-root { all: initial; }
+#yfc-root, #yfc-root * { box-sizing: border-box; }
+#yfc-root .yfc-launcher {
+  position: fixed; right: 22px; bottom: 22px; z-index: 2147483646;
+  border: 0; border-radius: 999px; padding: 12px 18px;
+  background: #182235; color: #fff; font: 600 13px/1.2 Arial, sans-serif;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28); cursor: pointer;
+}
+#yfc-root .yfc-launcher:hover { background: #26364f; }
+#yfc-root .yfc-panel {
+  position: fixed; top: 72px; right: 18px; z-index: 2147483647;
+  width: min(420px, calc(100vw - 28px)); max-height: calc(100vh - 100px);
+  display: flex; flex-direction: column; overflow: hidden;
+  color: #172033; background: #fff; border: 1px solid #dbe1ea; border-radius: 16px;
+  box-shadow: 0 18px 56px rgba(13, 24, 42, .32); font: 13px/1.45 Arial, sans-serif;
+}
+#yfc-root .yfc-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 18px; background: #f5f7fa; border-bottom: 1px solid #e4e8ef; }
+#yfc-root .yfc-kicker { color: #65748a; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
+#yfc-root .yfc-heading { margin-top: 3px; font-size: 17px; font-weight: 700; color: #172033; }
+#yfc-root .yfc-close { border: 0; background: transparent; color: #667085; font-size: 25px; line-height: 1; cursor: pointer; padding: 2px 5px; }
+#yfc-root .yfc-body { padding: 14px; overflow-y: auto; }
+#yfc-root .yfc-rules { padding: 12px; border: 1px solid #e4e8ef; border-radius: 12px; background: #fbfcfe; }
+#yfc-root .yfc-section-title { font-weight: 700; margin-bottom: 6px; color: #1d2939; }
+#yfc-root .yfc-rules p { margin: 5px 0; color: #475467; font-size: 11px; }
+#yfc-root .yfc-toggle { display: flex; gap: 8px; align-items: center; margin-top: 9px; padding-top: 8px; border-top: 1px solid #e8edf3; font-size: 11px; font-weight: 600; color: #344054; cursor: pointer; }
+#yfc-root .yfc-toggle input { accent-color: #315b9a; }
+#yfc-root .yfc-note { margin: 10px 0; padding: 10px 11px; border-left: 3px solid #617da8; background: #f4f7fb; color: #475467; border-radius: 5px; font-size: 11px; }
+#yfc-root .yfc-primary, #yfc-root .yfc-apply { border: 0; border-radius: 9px; padding: 11px 13px; font-weight: 700; font-size: 12px; cursor: pointer; }
+#yfc-root .yfc-primary { width: 100%; background: #e8edf5; color: #172033; }
+#yfc-root .yfc-primary:hover { background: #dce5f1; }
+#yfc-root .yfc-status { margin: 10px 0; min-height: 31px; color: #475467; font-size: 11px; }
+#yfc-root .yfc-list { display: flex; flex-direction: column; gap: 8px; }
+#yfc-root .yfc-candidate { padding: 10px; border: 1px solid #e4e8ef; border-radius: 10px; background: #fff; }
+#yfc-root .yfc-candidate-top { display: flex; gap: 9px; align-items: flex-start; }
+#yfc-root .yfc-candidate-top input { margin-top: 3px; accent-color: #315b9a; flex: 0 0 auto; }
+#yfc-root .yfc-candidate-content { min-width: 0; }
+#yfc-root .yfc-candidate-title { display: block; color: #172033; font-size: 12px; font-weight: 700; line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
+#yfc-root .yfc-candidate-title:hover { text-decoration: underline; }
+#yfc-root .yfc-channel { color: #667085; margin-top: 3px; font-size: 10px; }
+#yfc-root .yfc-tag { display: inline-block; margin-top: 6px; padding: 3px 7px; border-radius: 999px; font-size: 9px; font-weight: 700; background: #eef2f7; color: #475467; }
+#yfc-root .yfc-avoid { background: #fff1ed; color: #a13b25; }
+#yfc-root .yfc-priority { background: #eaf4ee; color: #276749; }
+#yfc-root .yfc-short { background: #f2edff; color: #6241a6; }
+#yfc-root .yfc-controls { margin: 8px 0 0 24px; }
+#yfc-root .yfc-action-select { width: 100%; padding: 7px; border: 1px solid #d7deea; border-radius: 7px; background: #fff; color: #344054; font-size: 10px; }
+#yfc-root .yfc-small-note { margin: 7px 0 0 24px; color: #667085; font-size: 10px; }
+#yfc-root .yfc-empty { padding: 18px 10px; text-align: center; color: #667085; background: #f8fafc; border-radius: 9px; }
+#yfc-root .yfc-footer { position: sticky; bottom: 0; padding-top: 11px; margin-top: 10px; background: #fff; border-top: 1px solid #e4e8ef; }
+#yfc-root .yfc-apply { width: 100%; background: #233f68; color: #fff; }
+#yfc-root .yfc-apply:disabled { background: #d9dee7; color: #8993a3; cursor: not-allowed; }
+#yfc-root .yfc-result { margin: 8px 0 0 24px; padding: 7px 8px; border-radius: 7px; font-size: 10px; line-height: 1.4; }
+#yfc-root .yfc-result-ok { background: #edf7f0; color: #21643a; }
+#yfc-root .yfc-result-fail { background: #fff1ed; color: #9e3523; }
