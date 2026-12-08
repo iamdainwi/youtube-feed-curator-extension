@@ -1,15 +1,26 @@
 #yfc-root { all: initial; }
 #yfc-root, #yfc-root * { box-sizing: border-box; }
 #yfc-root .yfc-launcher {
-  position: fixed; right: 22px; bottom: 22px; z-index: 2147483646;
-  border: 0; border-radius: 999px; padding: 12px 18px;
-  background: #182235; color: #fff; font: 600 13px/1.2 Arial, sans-serif;
-  box-shadow: 0 8px 28px rgba(0,0,0,.28); cursor: pointer;
+  position: fixed; top: 40%; right: 0; z-index: 2147483646;
+  display: inline-flex; align-items: center; margin: 0; padding: 9px 10px;
+  border: 0; border-radius: 10px 0 0 10px; background: #182235; color: #fff;
+  font: 700 11px/1 Arial, sans-serif; letter-spacing: .6px; white-space: nowrap;
+  cursor: pointer; touch-action: none; user-select: none; opacity: .5;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  transition: transform .18s ease, opacity .18s ease, background .15s ease;
 }
+#yfc-root .yfc-launcher.yfc-dock-right { right: 0; left: auto; border-radius: 10px 0 0 10px; transform: translateX(58%); }
+#yfc-root .yfc-launcher.yfc-dock-left { left: 0; right: auto; border-radius: 0 10px 10px 0; transform: translateX(-58%); }
+#yfc-root .yfc-launcher:hover, #yfc-root .yfc-launcher:focus-visible,
+#yfc-root .yfc-launcher.yfc-open, #yfc-root .yfc-launcher.yfc-dragging { opacity: 1; transform: none; }
 #yfc-root .yfc-launcher:hover { background: #26364f; }
+#yfc-root .yfc-launcher.yfc-dragging { cursor: grabbing; transition: none; border-radius: 10px; }
+#yfc-root .yfc-pill-long { max-width: 0; margin-left: 0; overflow: hidden; opacity: 0; font-weight: 600; letter-spacing: 0; transition: max-width .2s ease, margin .2s ease, opacity .2s ease; }
+#yfc-root .yfc-launcher:not(.yfc-open):not(.yfc-dragging):hover .yfc-pill-long,
+#yfc-root .yfc-launcher:not(.yfc-open):focus-visible .yfc-pill-long { max-width: 100px; margin-left: 7px; opacity: 1; }
 #yfc-root .yfc-panel {
-  position: fixed; top: 72px; right: 18px; z-index: 2147483647;
-  width: min(420px, calc(100vw - 28px)); max-height: calc(100vh - 100px);
+  position: fixed; top: 72px; right: 54px; z-index: 2147483647;
+  width: min(420px, calc(100vw - 72px)); max-height: calc(100vh - 100px);
   display: flex; flex-direction: column; overflow: hidden;
   color: #172033; background: #fff; border: 1px solid #dbe1ea; border-radius: 16px;
   box-shadow: 0 18px 56px rgba(13, 24, 42, .32); font: 13px/1.45 Arial, sans-serif;
@@ -51,3 +62,23 @@
 #yfc-root .yfc-result { margin: 8px 0 0 24px; padding: 7px 8px; border-radius: 7px; font-size: 10px; line-height: 1.4; }
 #yfc-root .yfc-result-ok { background: #edf7f0; color: #21643a; }
 #yfc-root .yfc-result-fail { background: #fff1ed; color: #9e3523; }
+#yfc-root .yfc-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+#yfc-root .yfc-profile { white-space: pre-wrap; max-height: 96px; overflow-y: auto; }
+#yfc-root .yfc-link { display: block; margin-top: 4px; padding: 0; border: 0; background: none; color: #315b9a; font-size: 11px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+#yfc-root .yfc-scan-row { display: flex; gap: 8px; align-items: stretch; }
+#yfc-root .yfc-scan-row .yfc-action-select { flex: 0 0 44%; font-size: 11px; }
+#yfc-root .yfc-scan-row .yfc-primary { flex: 1; }
+#yfc-root .yfc-primary:disabled { opacity: .55; cursor: not-allowed; }
+#yfc-root .yfc-apply.yfc-armed { background: #b4361f; }
+#yfc-root .yfc-details { margin-top: 12px; border-top: 1px solid #e4e8ef; padding-top: 8px; font-size: 11px; color: #475467; }
+#yfc-root .yfc-details summary { cursor: pointer; font-weight: 700; color: #1d2939; }
+#yfc-root .yfc-activity { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+#yfc-root .yfc-log { padding: 5px 7px; border-radius: 6px; font-size: 10px; overflow-wrap: anywhere; }
+#yfc-root .yfc-log-ok { background: #edf7f0; color: #21643a; }
+#yfc-root .yfc-log-fail { background: #fff1ed; color: #9e3523; }
+#yfc-root .yfc-pre { margin: 6px 0 0; white-space: pre-wrap; font: 10px/1.45 ui-monospace, Menlo, monospace; color: #344054; }
+#yfc-root .yfc-secondary { width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid #cfd7e3; border-radius: 8px; background: #f3f5f9; color: #172033; font: 700 11px Arial, sans-serif; cursor: pointer; }
+#yfc-root .yfc-secondary:disabled { opacity: .5; cursor: not-allowed; }
+#yfc-root .yfc-answer { width: 100%; margin-top: 6px; padding: 7px; border: 1px solid #d7deea; border-radius: 7px; font: 10px/1.4 ui-monospace, Menlo, monospace; color: #172033; background: #fff; resize: vertical; }
+#yfc-root .yfc-reason { margin: 6px 0 0 24px; font-size: 10px; color: #475467; font-style: italic; }
+#yfc-root .yfc-panel.yfc-panel-left { left: 54px; right: auto; }

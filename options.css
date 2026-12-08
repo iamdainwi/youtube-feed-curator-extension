@@ -1,0 +1,34 @@
+:root { color-scheme: light dark; }
+body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #f5f7fa; color: #172033; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+h2 { margin: 0 0 4px; font-size: 16px; }
+.lead, .hint { color: #475467; margin: 4px 0 10px; }
+.hint { font-size: 12px; }
+section { background: #fff; border: 1px solid #dbe1ea; border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+textarea, input[type=number] { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cfd7e3; border-radius: 8px; font: inherit; background: #fff; color: inherit; }
+textarea { resize: vertical; }
+label { display: block; font-weight: 600; font-size: 12px; color: #344054; }
+label > textarea, label > input { margin-top: 4px; font-weight: 400; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 13px; margin: 8px 0; }
+.check input { margin-top: 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; }
+.bar { display: flex; gap: 10px; align-items: center; }
+button { padding: 9px 14px; border: 1px solid #cfd7e3; border-radius: 8px; background: #fff; color: inherit; font: 600 13px inherit; cursor: pointer; }
+button.primary { background: #233f68; border-color: #233f68; color: #fff; }
+#saved { color: #21643a; font-size: 12px; }
+code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.log-row { padding: 6px 8px; border-radius: 6px; margin: 4px 0; font-size: 12px; overflow-wrap: anywhere; }
+.log-row.ok { background: #edf7f0; color: #21643a; }
+.log-row.fail { background: #fff1ed; color: #9e3523; }
+@media (max-width: 600px) { .two, .three { grid-template-columns: 1fr; } }
+@media (prefers-color-scheme: dark) {
+  body { background: #11161f; color: #e6eaf2; }
+  section { background: #1a212d; border-color: #2a3446; }
+  textarea, input[type=number], button { background: #11161f; border-color: #33405a; }
+  .lead, .hint { color: #9aa7bd; }
+  label { color: #c4cde0; }
+  code { background: #26304a; }
+  button.primary { background: #3b63a3; border-color: #3b63a3; }
+}

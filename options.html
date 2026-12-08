@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Feed Curator — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>YouTube Feed Curator</h1>
+    <p class="lead">Your AI agent reads your interest profile, judges your YouTube Home recommendations itself, and sends feedback through the page API. Nothing here calls an AI service.</p>
+
+    <form id="form">
+      <section>
+        <h2>Interest profile</h2>
+        <p class="hint">Plain language. The agent's own model interprets this, so be as specific as you like (what you want more of, what to avoid, languages, creators you trust).</p>
+        <textarea id="profile" rows="8" maxlength="4000"></textarea>
+        <p class="hint">Chat models can also write this for you: ask one to curate your feed from your conversations and it saves the profile here.
+          <button type="button" id="restoreProfile" hidden>Restore the previous profile</button></p>
+      </section>
+
+      <section>
+        <h2>Keyword fallback</h2>
+        <p class="hint">Only a weak hint (<code>keywordHint</code>) attached to each card for the agent. One keyword per line (commas also work).</p>
+        <div class="two">
+          <label>Priority topics<textarea id="priorityTopics" rows="10"></textarea></label>
+          <label>Avoid topics<textarea id="avoidTopics" rows="10"></textarea></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Agent guardrails</h2>
+        <label class="check"><input type="checkbox" id="agentControl"> Allow AI agents to apply actions (<code>applyActions</code>). When off, agents can still read the feed.</label>
+        <div class="three">
+          <label>Max actions per call<input type="number" id="maxPerCall" min="1" max="50"></label>
+          <label>Max actions per hour<input type="number" id="maxPerHour" min="1" max="500"></label>
+          <label>Delay between actions (ms)<input type="number" id="actionDelayMs" min="200" max="5000" step="100"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="hideShortsLocally"> Hide Shorts locally in this browser (sends no feedback to YouTube)</label>
+      </section>
+
+      <section>
+        <h2>Chat relay</h2>
+        <p class="hint">Lets a chat on claude.ai / claude.com, chatgpt.com or gemini.google.com drive this extension: the model writes tool calls as text, the extension runs them on your YouTube tab and pastes the result back. Start a session with the "YFC relay" button on the chat page.</p>
+        <label class="check"><input type="checkbox" id="relayEnabled"> Enable the chat relay on supported chat sites</label>
+        <label class="check"><input type="checkbox" id="relayModelStart"> Let the model start a session itself (it writes a line <code>YFC_START</code>; only honoured right after you sent a message). Needs the one-time setup text, see the relay panel.</label>
+        <label class="check"><input type="checkbox" id="relayAutoSend"> Press send automatically (fully automatic loop). When off, results are inserted and you press send.</label>
+      </section>
+
+      <section>
+        <h2>Keep watching &amp; discovery</h2>
+        <p class="hint">While a chat relay session is running, the extension can ask the model to re-check your feed on a timer and to look for new videos you may like. Each re-check is another message in the chat, so keep the caps modest.</p>
+        <label class="check"><input type="checkbox" id="watchEnabled"> Re-check the feed on a timer during a relay session</label>
+        <div class="two">
+          <label>Minutes between re-checks<input type="number" id="watchIntervalMin" min="2" max="180"></label>
+          <label>Re-checks per session<input type="number" id="watchMaxCycles" min="1" max="48"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="discoveryEnabled"> Discovery: the model searches YouTube for your interests and lists new videos with links (read-only; nothing is played, liked or subscribed)</label>
+      </section>
+
+      <div class="bar">
+        <button type="submit" class="primary">Save settings</button>
+        <button type="button" id="reset">Restore defaults</button>
+        <span id="saved" role="status"></span>
+      </div>
+    </form>
+
+    <section>
+      <h2>Recent actions</h2>
+      <div id="log"></div>
+      <button type="button" id="clearLog">Clear log</button>
+    </section>
+  </main>
+  <script src="src/defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
